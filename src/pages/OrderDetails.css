@@ -1,0 +1,312 @@
+.order-page {
+  padding-bottom: 120px;
+}
+
+/* breadcrumb (also defined in ProductDetails.css; repeated so this page stands alone) */
+.order-page .breadcrumb {
+  display: flex;
+  gap: 10px;
+  padding-block: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.order-page .breadcrumb a:hover,
+.order-page .breadcrumb__current {
+  color: var(--text);
+}
+
+/* ---------- Header ---------- */
+.order-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-block: 28px 32px;
+}
+.order-head__title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.order-head h1 {
+  font-size: clamp(36px, 4.5vw, 48px);
+  font-weight: 700;
+}
+.status-badge {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--light);
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.status-badge--cancelled {
+  background: #ff6b6b;
+  color: #0a0a0a;
+}
+.order-head__meta {
+  margin-top: 10px;
+  color: var(--muted);
+}
+.order-head__actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------- Progress tracker ---------- */
+.tracker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding: 28px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.tracker__step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.tracker__step:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  min-width: 40px;
+  height: 2px;
+  margin-left: 4px;
+  background: var(--border-strong);
+}
+/* the line grows to fill the space between steps */
+.tracker__step:not(:last-child) {
+  flex: 1;
+}
+.tracker__step.is-done:not(:last-child)::after {
+  background: var(--gold);
+}
+.tracker__step.is-cancelled:not(:last-child)::after {
+  background: #ff6b6b;
+}
+.tracker__dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+}
+.tracker__dot .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.4;
+}
+.tracker__step.is-done .tracker__dot {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0a;
+}
+/* current (not yet complete) step: gold ring with a filled centre */
+.tracker__step.is-current .tracker__dot {
+  border-color: var(--gold);
+}
+.tracker__step.is-current .tracker__dot::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.tracker__step.is-cancelled .tracker__dot {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  color: #0a0a0a;
+}
+.tracker__step.is-current .tracker__text strong,
+.tracker__step.is-done .tracker__text strong {
+  color: var(--text);
+}
+.tracker__step.is-upcoming .tracker__text strong {
+  color: var(--muted);
+  font-weight: 500;
+}
+.tracker__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.tracker__text strong {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tracker__text small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Layout ---------- */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 464px;
+  gap: 40px;
+  align-items: start;
+}
+.order-section-title {
+  margin-bottom: 20px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ---------- Items ---------- */
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.order-item__media {
+  flex: none;
+  width: 96px;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+}
+.order-item__media img {
+  padding: 8px;
+}
+.order-item__initial {
+  color: #4a4a4a;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.order-item__info {
+  flex: 1;
+  min-width: 0;
+}
+.order-item__info h3 {
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.order-item__info p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.order-item__total {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Side cards ---------- */
+.order-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.order-card {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.order-card--summary {
+  background: var(--surface);
+}
+.order-card h2 {
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+.order-card .summary__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  color: #c8c8c8;
+  font-size: 15px;
+}
+.order-card .summary__rows div,
+.order-card .summary__total {
+  display: flex;
+  justify-content: space-between;
+}
+.order-card .summary__rows dd {
+  margin: 0;
+}
+.order-card .summary__total {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.order-address {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-style: normal;
+  color: #c8c8c8;
+}
+.order-address strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.order-delivery__name {
+  font-weight: 600;
+}
+.order-delivery__eta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.order-return {
+  width: 100%;
+  height: 52px;
+}
+.order-back {
+  align-self: center;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.order-back:hover {
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+  .order-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .tracker {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .tracker__step:not(:last-child) {
+    flex: none;
+  }
+  .tracker__step:not(:last-child)::after {
+    display: none;
+  }
+}

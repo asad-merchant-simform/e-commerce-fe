@@ -1,0 +1,114 @@
+.profile-details {
+  max-width: 770px;
+}
+.profile .profile-details h1 {
+  margin-bottom: 8px;
+  font-size: 44px;
+}
+.profile-details__sub {
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+
+/* ---------- Photo card ---------- */
+.photo-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.avatar--lg {
+  width: 80px;
+  height: 80px;
+  font-size: 30px;
+}
+.photo-card__info {
+  flex: 1;
+}
+.photo-card__info h2 {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+}
+.photo-card__info p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.photo-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.photo-card__remove {
+  padding: 8px 18px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.photo-card__remove:hover {
+  color: var(--text);
+}
+
+/* ---------- Form ---------- */
+.profile-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 720px;
+}
+.profile-form__full {
+  grid-column: 1 / -1;
+}
+.profile-form select.input {
+  appearance: auto;
+  cursor: pointer;
+  color-scheme: dark;
+  color: #fff;
+}
+.profile-form select.input option {
+  background: var(--surface-2);
+  color: #fff;
+}
+.profile-form input[type='date'] {
+  color-scheme: dark;
+}
+.profile-form__actions {
+  display: flex;
+  gap: 12px;
+  max-width: 720px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.btn--lg-pill {
+  height: 52px;
+  padding-inline: 32px;
+}
+.profile-form__actions .btn:disabled {
+  background: var(--surface-2);
+  border-color: var(--surface-2);
+  color: #5c5c5c;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .profile-form__grid {
+    grid-template-columns: 1fr;
+  }
+  .photo-card {
+    flex-wrap: wrap;
+  }
+}
+
+.profile-details .field__error {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #d64545;
+}
+.profile-details input[type='file'] {
+  display: none;
+}

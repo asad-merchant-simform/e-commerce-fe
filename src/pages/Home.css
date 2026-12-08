@@ -1,0 +1,229 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 40px 96px;
+}
+.hero h1 {
+  margin-block: 20px 28px;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+}
+.hero__text {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.hero__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 36px;
+}
+.hero__media {
+  min-height: 440px;
+  aspect-ratio: 16 / 11;
+}
+.hero__media .hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* photo is portrait; keep the headphones in frame */
+  object-position: center 52%;
+}
+.hero__tag {
+  z-index: 1;
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.85);
+  color: var(--text);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-section {
+  margin-bottom: 96px;
+}
+.home-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.home-section__head h2 {
+  font-size: 32px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid--products {
+  row-gap: 32px;
+}
+
+.category-card {
+  align-items: end;
+  justify-items: start;
+  aspect-ratio: 1 / 0.75;
+}
+.category-card:hover {
+  cursor: pointer;
+}
+.category-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 18px 18px 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+}
+.category-card__label {
+  position: relative;
+  padding: 20px;
+  color: var(--text);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.category-card h3 {
+  font-size: 24px;
+}
+.category-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+}
+.chip {
+  height: 36px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+}
+.chip--active {
+  background: var(--light);
+  border-color: var(--light);
+  color: #0a0a0a;
+}
+
+.feature-strip {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 96px;
+}
+.feature-strip__main,
+.perk {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.feature-strip__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 32px;
+}
+.feature-strip__main h2 {
+  font-size: 36px;
+}
+.feature-strip__main p:not(.eyebrow) {
+  max-width: 360px;
+  color: var(--muted);
+}
+.feature-strip__link {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.perk {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 24px;
+  background: var(--bg);
+}
+.perk__icon {
+  color: var(--gold);
+}
+.perk h3 {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+.perk p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.newsletter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 96px;
+  padding: 48px 32px;
+  border-radius: var(--radius);
+  background: #f4f4f4;
+  color: #0a0a0a;
+}
+.newsletter h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.newsletter p {
+  color: #555;
+  font-size: 14px;
+}
+.newsletter__form {
+  display: flex;
+  gap: 8px;
+}
+.newsletter .input {
+  height: 48px;
+  border-radius: 999px;
+  background: #fff;
+  border-color: #ddd;
+  color: #0a0a0a;
+}
+.btn--dark {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .newsletter,
+  .feature-strip {
+    grid-template-columns: 1fr;
+  }
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

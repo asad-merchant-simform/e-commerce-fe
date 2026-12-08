@@ -1,0 +1,141 @@
+.profile {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 56px;
+  align-items: start;
+  padding-block: 64px 120px;
+}
+
+.profile__user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #0a0a0a;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+}
+.profile__user h2 {
+  font-size: 22px;
+}
+.profile__user p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.profile__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.profile__nav a,
+.profile__nav button {
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+}
+.profile__nav a:hover,
+.profile__nav button:hover {
+  color: var(--text);
+}
+.profile__nav a.is-active,
+.profile__nav button.is-active {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.profile h1 {
+  margin-bottom: 32px;
+  font-size: 56px;
+  font-weight: 700;
+}
+
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.order {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.order__media {
+  flex: none;
+  width: 80px;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+}
+.order__media img {
+  padding: 6px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+}
+.order__info {
+  flex: 1;
+}
+.order__id,
+.order__meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+.order__info h3 {
+  margin-block: 2px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.status {
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #0a0a0a;
+  font-size: 13px;
+  font-weight: 600;
+}
+.status--delivered {
+  background: var(--light);
+}
+.order__total {
+  min-width: 64px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+.order__action {
+  min-width: 130px;
+  height: 46px;
+}
+
+@media (max-width: 960px) {
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .order {
+    flex-wrap: wrap;
+  }
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
